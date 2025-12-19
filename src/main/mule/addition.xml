@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="27700f52-5ae3-4419-a450-3b30b53e37f1" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<http:request-config name="HTTP_Request_configuration" doc:name="HTTP Request configuration" doc:id="5dbc19c2-be33-492e-a038-fe61a6d37038" >
+		<http:request-connection host="localhost" port="8081" />
+	</http:request-config>
+	<flow name="Multiply" doc:id="c5a475e9-1057-42a9-b4b9-5b46a962ef22" >
+		<http:listener doc:name="Listener" doc:id="363e4a70-07c9-4fbf-b5b4-4e055f55c298" config-ref="HTTP_Listener_config" path="/multipli"/>
+		<http:request method="POST" doc:name="Request" doc:id="9f4189d6-6c21-492f-8a2c-fa43ddbe5801" config-ref="HTTP_Request_configuration" path="/addition"/>
+		<ee:transform doc:name="Transform Message" doc:id="0def4d29-ab71-4f98-81d6-5859bfc13a41" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload * 5]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<ee:transform doc:name="Transform Message" doc:id="ed29fb08-e7a0-4e2d-bb37-650799751fa4" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+</mule>
