@@ -1,5 +1,6 @@
 {
   "minMuleVersion": "4.10.0",
+  "name": "multiply-dev-bmadire",
   "javaSpecificationVersions": [
     "17"
   ]
